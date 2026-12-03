@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise For You</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="surprise-container">
+    <!-- Progress indicator -->
+    <div class="progress-dots" aria-label="Steps progress">
+      <span class="dot active" data-dot="0"></span>
+      <span class="dot" data-dot="1"></span>
+      <span class="dot" data-dot="2"></span>
+      <span class="dot" data-dot="3"></span>
+    </div>
+
+    <!-- Stage 1: Closed Gift / Envelope -->
+    <section class="stage active" id="stage-0">
+      <div class="gift-icon" aria-hidden="true">🎁</div>
+      <p class="step-label">Step 1 of 4</p>
+      <h1>Hey bilal, I made something for you</h1>
+      <p class="lead">
+        Before you open it, take a deep breath. There is something important
+        I want to say from my heart.
+      </p>
+      <button type="button" class="btn btn-primary" onclick="goToStage(1)">
+        Tap to Open Surprise
+      </button>
+    </section>
+
+    <!-- Stage 2: Acknowledging the Hurt -->
+    <section class="stage" id="stage-1">
+      <div class="icon-badge" aria-hidden="true">💭</div>
+      <p class="step-label">Step 2 of 4</p>
+      <h2>I Know I Hurt You</h2>
+      <p>
+        I don't want to brush past what happened or make excuses. I see how my
+        words or actions made you feel, and it hurts me knowing I caused you
+        pain and making you feel like ur unimportant or unloved.
+      </p>
+      <div class="btn-group">
+        <button type="button" class="btn btn-ghost" onclick="goToStage(0)">
+          Back
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToStage(2)">
+          Keep Reading
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 3: Taking Responsibility & Care -->
+    <section class="stage" id="stage-2">
+      <div class="icon-badge" aria-hidden="true">🤍</div>
+      <p class="step-label">Step 3 of 4</p>
+      <h2>You Matter So Much to Me</h2>
+      <p>
+        You are someone really special in my life, and I care deeply about your
+        peace and happiness. I take full responsibility and i really want to fix this.
+      </p>
+      <div class="btn-group">
+        <button type="button" class="btn btn-ghost" onclick="goToStage(1)">
+          Back
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToStage(3)">
+          One Last Step
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 4: Final Apology & Response -->
+    <section class="stage" id="stage-3">
+      <div class="icon-badge" aria-hidden="true">💌</div>
+      <p class="step-label">Step 4 of 4 — My Apology</p>
+      <h2>I'm Truly Sorry</h2>
+      <p>
+        Please dont leave me or give up on us bc i cant live without you or imagine life without you ur m first and my last love and i will do anything to make it right and keep our relationship strong and keep u next to me i really loved u and i will change for you.
+      </p>
+
+      <div class="signature">
+        Always yours,<br />
+        <span>[meryem]</span>
+      </div>
+
+      <div class="response-box" id="response-box">
+        <p class="response-question">Whenever you're ready...</p>
+        <div class="btn-group">
+          <button
+            type="button"
+            class="btn btn-soft"
+            onclick="showReply('need-time')"
+          >
+            I need a little time
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            onclick="showReply('talk')"
+          >
+            Let's talk
+          </button>
+        </div>
+        <p class="reply-message" id="reply-message"></p>
+      </div>
+
+      <button type="button" class="btn-link" onclick="goToStage(0)">
+        Read from the beginning
+      </button>
+    </section>
+  </main>
+
+  <script>
+    function goToStage(index) {
+      const stages = document.querySelectorAll(".stage");
+      const dots = document.querySelectorAll(".dot");
+
+      stages.forEach((stage, i) => {
+        stage.classList.toggle("active", i === index);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i <= index);
+      });
+    }
+
+    function showReply(choice) {
+      const replyEl = document.getElementById("reply-message");
+      if (choice === "need-time") {
+        replyEl.textContent =
+          "I completely understand. Take all the time you need—I'm right here.";
+      } else {
+        replyEl.textContent =
+          "Thank you for giving me a chance to listen and make things right.";
+      }
+      replyEl.classList.add("visible");
+    }
+  </script>
+</body>
+</html>
